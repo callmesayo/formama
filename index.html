@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>С Днём Рождения, Мама! 💜</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap');
+</style>
+
+<style>
+/* ========== CSS VARIABLES ========== */
+:root {
+  --lavender: #E6E6FA;
+  --lavender-mid: #D8B4FE;
+  --purple-500: #7C3AED;
+  --purple-600: #6D28D9;
+  --purple-900: #4C1D95;
+  --gold: #FFD700;
+  --gold-alt: #FFC107;
+  --pink: #F9A8D4;
+  --white: #FFFFFF;
+}
+
+/* ========== REDUCED MOTION ========== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .cursor-dot, .cursor-trail { display: none !important; }
+}
+
+/* ========== RESET & BASE ========== */
+*, *::before, *::after {
+  margin: 0; padding: 0; box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; overflow-x: hidden; }
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  color: var(--white);
+  overflow-x: hidden;
+  background: var(--purple-900);
+}
+
+h1, h2, h3 { font-family: 'Cormorant Garamond', serif; }
+
+/* ========== LOADING SCREEN ========== */
+.loading-screen {
+  position: fixed; top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: linear-gradient(135deg, var(--purple-900), #5B21B6, var(--purple-600));
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  z-index: 10000;
+  transition: opacity 0.6s ease, visibility 0.6s;
+}
+.loading-screen.hidden {
+  opacity: 0; visibility: hidden; pointer-events: none;
+}
+.loading-heart {
+  font-size: 60px;
+  animation: loadPulse 1s ease-in-out infinite;
+}
+.loading-text {
+  font-family: 'Great Vibes', cursive;
+  font-size: 28px; color: var(--lavender);
+  margin-top: 20px; opacity: 0.9;
+}
+@keyframes loadPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+}
+
+/* ========== CUSTOM CURSOR (desktop only) ========== */
+@media (hover: hover) and (pointer: fine) {
+  body, a, button { cursor: none; }
+  .cursor-dot {
+    position: fixed; width: 8px; height: 8px;
+    background: var(--gold); border-radius: 50%;
+    pointer-events: none; z-index: 9999;
+    box-shadow: 0 0 10px var(--gold);
+    transform: translate(-100px, -100px);
+    will-change: transform;
+  }
+  .cursor-trail {
+    position: fixed; width: 5px; height: 5px;
+    background: var(--purple-500); border-radius: 50%;
+    pointer-events: none; z-index: 9998;
+    opacity: 0.5;
+    transform: translate(-100px, -100px);
+    will-change: transform;
+  }
+}
+@media (hover: none), (pointer: coarse) {
+  .cursor-dot, .cursor-trail { display: none !important; }
+}
+
+/* ========== HERO SECTION ========== */
+.hero {
+  position: relative; width: 100%; min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  overflow: hidden; padding: 20px;
+}
+.hero-bg {
+  position: absolute; top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: linear-gradient(-45deg, #4C1D95, #6D28D9, #7C3AED, #5B21B6);
+  background-size: 300% 300%;
+  animation: gradientShift 15s ease infinite;
+  z-index: 0;
+}
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.hero-canvas {
+  position: absolute; top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 1; pointer-events: none;
+}
+.hero-content {
+  position: relative; z-index: 2;
+  text-align: center; max-width: 800px;
+}
+.hero-title {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(2.5rem, 8vw, 5.5rem);
+  color: var(--white);
+  text-shadow: 0 0 20px rgba(255,215,0,0.4), 0 4px 15px rgba(0,0,0,0.3);
+  opacity: 0; transform: translateY(40px);
+  animation: fadeSlideUp 1.2s ease-out 2.5s forwards;
+  line-height: 1.3;
+}
+@keyframes fadeSlideUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero-date {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(1rem, 3vw, 1.6rem);
+  color: var(--gold); margin-top: 20px;
+  letter-spacing: 3px; font-weight: 300;
+  overflow: hidden; white-space: nowrap;
+  border-right: 2px solid var(--gold);
+  width: 0; margin-left: auto; margin-right: auto;
+  animation: typewriter 2s ease 4s forwards, blinkCaret 0.7s step-end infinite;
+}
+@keyframes typewriter { to { width: 15ch; } }
+@keyframes blinkCaret { 50% { border-color: transparent; } }
+
+.scroll-arrow {
+  position: absolute; bottom: 30px; left: 50%;
+  transform: translateX(-50%); z-index: 2;
+  animation: bounceArrow 2s ease-in-out infinite;
+  opacity: 0.8; font-size: 30px;
+  text-decoration: none; color: var(--lavender);
+}
+@keyframes bounceArrow {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-12px); }
+}
+
+/* ========== GREETING CARD SECTION ========== */
+.greeting-section {
+  position: relative; min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  padding: 60px 20px;
+  background: linear-gradient(180deg, var(--purple-900), #3B0764, var(--purple-900));
+  overflow: hidden;
+}
+.greeting-card {
+  position: relative; max-width: 700px; width: 100%;
+  padding: 50px 40px;
+  background: rgba(139, 92, 246, 0.2);
+  border-radius: 24px;
+  border: 1px solid rgba(255, 215, 0, 0.3);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  z-index: 2;
+  opacity: 0; transform: translateY(50px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+.greeting-card.visible { opacity: 1; transform: translateY(0); }
+.greeting-card h2 {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(2rem, 5vw, 3rem);
+  color: var(--gold); text-align: center;
+  margin-bottom: 30px;
+}
+.greeting-card p {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(0.95rem, 2.5vw, 1.15rem);
+  line-height: 1.9; color: var(--lavender);
+  text-align: center; font-weight: 300;
+}
+
+/* Декоративные орбы */
+.deco-orb {
+  position: absolute; border-radius: 50%;
+  opacity: 0.25; z-index: 1;
+}
+.deco-orb-1 {
+  width: 80px; height: 80px;
+  top: -30px; left: -30px;
+  background: radial-gradient(circle, var(--pink) 0%, transparent 70%);
+  animation: orbFloat1 8s ease-in-out infinite;
+}
+.deco-orb-2 {
+  width: 80px; height: 80px;
+  bottom: -30px; right: -30px;
+  background: radial-gradient(circle, var(--lavender-mid) 0%, transparent 70%);
+  animation: orbFloat2 10s ease-in-out infinite;
+}
+.deco-orb-3 {
+  width: 60px; height: 60px;
+  top: 50%; left: -40px;
+  background: radial-gradient(circle, var(--gold) 0%, transparent 70%);
+  animation: orbFloat1 12s ease-in-out infinite reverse;
+}
+.deco-orb-4 {
+  width: 70px; height: 70px;
+  top: 30%; right: -35px;
+  background: radial-gradient(circle, var(--pink) 0%, transparent 70%);
+  animation: orbFloat2 9s ease-in-out infinite reverse;
+}
+@keyframes orbFloat1 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(10px, -15px); }
+}
+@keyframes orbFloat2 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-12px, 8px); }
+}
+
+/* CSS Декоративные цветы */
+.css-flower {
+  position: absolute; z-index: 1; opacity: 0.12;
+}
+.css-flower span {
+  position: absolute; width: 20px; height: 30px;
+  border-radius: 50%; background: var(--lavender-mid);
+}
+.css-flower span:nth-child(1) { transform: rotate(0deg) translateY(-15px); }
+.css-flower span:nth-child(2) { transform: rotate(60deg) translateY(-15px); }
+.css-flower span:nth-child(3) { transform: rotate(120deg) translateY(-15px); }
+.css-flower span:nth-child(4) { transform: rotate(180deg) translateY(-15px); }
+.css-flower span:nth-child(5) { transform: rotate(240deg) translateY(-15px); }
+.css-flower span:nth-child(6) { transform: rotate(300deg) translateY(-15px); }
+.flower-left { left: 5%; top: 20%; animation: orbFloat1 15s ease-in-out infinite; }
+.flower-right { right: 5%; bottom: 20%; animation: orbFloat2 18s ease-in-out infinite; }
+
+/* ========== HEARTS SECTION ========== */
+.hearts-section {
+  position: relative; min-height: 80vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 60px 20px;
+  background: linear-gradient(180deg, var(--purple-900), #581C87, var(--purple-900));
+  overflow: hidden;
+}
+.hearts-canvas {
+  position: absolute; top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 1; pointer-events: none;
+}
+.hearts-text {
+  position: relative; z-index: 2;
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(1.8rem, 6vw, 3.5rem);
+  color: var(--white); text-align: center;
+  text-shadow: 0 0 20px rgba(249,168,212,0.4);
+  opacity: 0; transform: translateY(30px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+.hearts-text.visible { opacity: 1; transform: translateY(0); }
+
+/* Floating emoji */
+.floating-emoji {
+  position: absolute; opacity: 0;
+  animation: floatUpEmoji 6s ease-in-out infinite;
+  z-index: 1; pointer-events: none;
+}
+@keyframes floatUpEmoji {
+  0% { opacity: 0; transform: translateY(80px) scale(0.6); }
+  20% { opacity: 0.7; }
+  80% { opacity: 0.5; }
+  100% { opacity: 0; transform: translateY(-250px) scale(1.1); }
+}
+
+/* ========== FIREWORK SECTION ========== */
+.firework-section {
+  position: relative; min-height: 80vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 60px 20px;
+  background: linear-gradient(180deg, var(--purple-900), #1E1B4B, var(--purple-900));
+  overflow: hidden;
+}
+.firework-canvas {
+  position: absolute; top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 1; pointer-events: none;
+}
+.firework-btn {
+  position: relative; z-index: 3;
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(1rem, 2.5vw, 1.2rem);
+  font-weight: 500; padding: 18px 40px;
+  background: linear-gradient(135deg, var(--purple-500), var(--purple-600));
+  color: var(--white);
+  border: 2px solid rgba(255,215,0,0.4);
+  border-radius: 50px; cursor: pointer; outline: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  box-shadow: 0 8px 30px rgba(124,58,237,0.4);
+  opacity: 0; transform: translateY(30px);
+  letter-spacing: 0.5px;
+}
+.firework-btn.visible { opacity: 1; transform: translateY(0); }
+.firework-btn:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 12px 40px rgba(124,58,237,0.6);
+  border-color: var(--gold);
+}
+.firework-btn:active { transform: translateY(0) scale(0.98); }
+
+.firework-message {
+  position: relative; z-index: 3;
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(2rem, 7vw, 4rem);
+  color: var(--gold);
+  text-shadow: 0 0 20px rgba(255,215,0,0.4);
+  margin-top: 30px; opacity: 0; transform: scale(0.5);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  text-align: center;
+}
+.firework-message.show { opacity: 1; transform: scale(1); }
+
+/* ========== FOOTER SECTION ========== */
+.footer-section {
+  position: relative; min-height: 40vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 60px 20px;
+  background: linear-gradient(180deg, var(--purple-900), rgba(76,29,149,0.8));
+  overflow: hidden;
+}
+.petals-canvas {
+  position: absolute; top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 1; pointer-events: none;
+}
+.footer-heart {
+  position: relative; z-index: 2; font-size: 50px;
+  animation: heartPulse 1.5s ease-in-out infinite;
+}
+@keyframes heartPulse {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.2); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.15); }
+  60% { transform: scale(1); }
+}
+.footer-text {
+  position: relative; z-index: 2;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px; color: var(--lavender);
+  opacity: 0.6; margin-top: 20px;
+  text-align: center; font-weight: 300;
+}
+.footer-sub {
+  position: relative; z-index: 2;
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(1.2rem, 3vw, 1.6rem);
+  color: var(--lavender-mid); margin-top: 15px;
+  opacity: 0; transform: translateY(20px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.footer-sub.visible { opacity: 0.8; transform: translateY(0); }
+
+/* ========== SCROLLBAR ========== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--purple-900); }
+::-webkit-scrollbar-thumb { background: var(--purple-500); border-radius: 3px; }
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 480px) {
+  .greeting-card { padding: 35px 25px; border-radius: 18px; }
+  .deco-orb-3, .deco-orb-4 { display: none; }
+  .firework-btn { padding: 15px 30px; }
+}
+@media (max-width: 768px) {
+  .css-flower { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- Loading Screen -->
+<div class="loading-screen" id="loadingScreen">
+  <div class="loading-heart">💜</div>
+  <div class="loading-text">Загружаю любовь...</div>
+</div>
+
+<!-- Custom Cursor -->
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-trail" id="cursorTrail1"></div>
+<div class="cursor-trail" id="cursorTrail2"></div>
+<div class="cursor-trail" id="cursorTrail3"></div>
+
+<!-- Hero Section -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <canvas class="hero-canvas" id="heroCanvas"></canvas>
+  <div class="hero-content">
+    <h1 class="hero-title">С Днём Рождения, Мама! 💜</h1>
+    <div class="hero-date">17 февраля 2026</div>
+  </div>
+  <a href="#greeting" class="scroll-arrow" aria-label="Прокрутить вниз">▼</a>
+</section>
+
+<!-- Greeting Card Section -->
+<section class="greeting-section" id="greeting">
+  <div class="css-flower flower-left">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <div class="css-flower flower-right">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <div class="greeting-card" id="greetingCard">
+    <div class="deco-orb deco-orb-1"></div>
+    <div class="deco-orb deco-orb-2"></div>
+    <div class="deco-orb deco-orb-3"></div>
+    <div class="deco-orb deco-orb-4"></div>
+    <h2>Дорогая Мама 💐</h2>
+    <p>С днём рождения! Желаю крепкого здоровья, любви, достатка, удачи и радости! Долгих лет счастливой жизни, всех жизненных благ. Оставайся всегда молодой и красивой, и пусть сбываются все твои мечты! Я рад, что именно ты моя мама. 💜</p>
+  </div>
+</section>
+
+<!-- Hearts & Flowers Section -->
+<section class="hearts-section" id="heartsSection">
+  <canvas class="hearts-canvas" id="heartsCanvas"></canvas>
+  <h2 class="hearts-text" id="heartsText">Ты — самое ценное в моей жизни 💜</h2>
+  <div class="floating-emoji" style="left:5%; animation-delay:0s; font-size:20px;">🌸</div>
+  <div class="floating-emoji" style="left:15%; animation-delay:1.2s; font-size:28px;">🌷</div>
+  <div class="floating-emoji" style="left:25%; animation-delay:0.5s; font-size:22px;">💐</div>
+  <div class="floating-emoji" style="left:35%; animation-delay:2s; font-size:18px;">🌺</div>
+  <div class="floating-emoji" style="left:50%; animation-delay:0.8s; font-size:26px;">🌸</div>
+  <div class="floating-emoji" style="left:65%; animation-delay:1.5s; font-size:20px;">🌷</div>
+  <div class="floating-emoji" style="left:75%; animation-delay:3s; font-size:24px;">💐</div>
+  <div class="floating-emoji" style="left:90%; animation-delay:2.5s; font-size:18px;">🌸</div>
+</section>
+
+<!-- Firework Section -->
+<section class="firework-section" id="fireworkSection">
+  <canvas class="firework-canvas" id="fireworkCanvas"></canvas>
+  <button class="firework-btn" id="fireworkBtn">Нажми, чтобы отправить маме ✨</button>
+  <div class="firework-message" id="fireworkMsg">Люблю тебя, мама! 💜</div>
+</section>
+
+<!-- Footer Section -->
+<section class="footer-section" id="footerSection">
+  <canvas class="petals-canvas" id="petalsCanvas"></canvas>
+  <div class="footer-heart">💜</div>
+  <div class="footer-sub" id="footerSub">С любовью, твой сын</div>
+  <div class="footer-text">17 февраля 2026</div>
+</section>
+
+<script>
+(function() {
+  'use strict';
+
+  var isReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var isTouch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+
+  /* ===== Утилиты ===== */
+  function rand(a, b) { return Math.random() * (b - a) + a; }
+
+  /* Лёгкий resize — НЕ используем devicePixelRatio для canvas чтобы не убивать FPS */
+  function sizeCanvas(canvas) {
+    var parent = canvas.parentElement;
+    var w = parent.clientWidth;
+    var h = parent.clientHeight;
+    /* Ограничиваем разрешение canvas для производительности */
+    var maxDim = 1920;
+    var scale = Math.min(1, maxDim / Math.max(w, h));
+    canvas.width = Math.round(w * scale);
+    canvas.height = Math.round(h * scale);
+    canvas.style.width = w + 'px';
+    canvas.style.height = h + 'px';
+    return { w: canvas.width, h: canvas.height, scale: scale };
+  }
+
+  /* ===== Loading Screen ===== */
+  window.addEventListener('load', function() {
+    setTimeout(function() {
+      document.getElementById('loadingScreen').classList.add('hidden');
+    }, 1800);
+  });
+
+  /* ===== Custom Cursor (desktop only, 3 trail max) ===== */
+  if (!isTouch && !isReduced) {
+    var dot = document.getElementById('cursorDot');
+    var t1 = document.getElementById('cursorTrail1');
+    var t2 = document.getElementById('cursorTrail2');
+    var t3 = document.getElementById('cursorTrail3');
+    var mx = -100, my = -100;
+    var tx1 = -100, ty1 = -100;
+    var tx2 = -100, ty2 = -100;
+    var tx3 = -100, ty3 = -100;
+
+    document.addEventListener('mousemove', function(e) {
+      mx = e.clientX; my = e.clientY;
+    }, { passive: true });
+
+    function cursorLoop() {
+      dot.style.transform = 'translate(' + (mx - 4) + 'px,' + (my - 4) + 'px)';
+      tx1 += (mx - tx1) * 0.2; ty1 += (my - ty1) * 0.2;
+      tx2 += (tx1 - tx2) * 0.2; ty2 += (ty1 - ty2) * 0.2;
+      tx3 += (tx2 - tx3) * 0.2; ty3 += (ty2 - ty3) * 0.2;
+      t1.style.transform = 'translate(' + (tx1 - 2.5) + 'px,' + (ty1 - 2.5) + 'px)';
+      t1.style.opacity = '0.45';
+      t2.style.transform = 'translate(' + (tx2 - 2.5) + 'px,' + (ty2 - 2.5) + 'px)';
+      t2.style.opacity = '0.3';
+      t3.style.transform = 'translate(' + (tx3 - 2.5) + 'px,' + (ty3 - 2.5) + 'px)';
+      t3.style.opacity = '0.15';
+      requestAnimationFrame(cursorLoop);
+    }
+    cursorLoop();
+  }
+
+  /* ===== Visibility tracking — pause offscreen canvases ===== */
+  var heroVisible = true, heartsVisible = false, fireworkVisible = false, petalsVisible = false;
+
+  var visObs = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
+      var id = e.target.id;
+      if (id === 'hero') heroVisible = e.isIntersecting;
+      else if (id === 'heartsSection') heartsVisible = e.isIntersecting;
+      else if (id === 'fireworkSection') fireworkVisible = e.isIntersecting;
+      else if (id === 'footerSection') petalsVisible = e.isIntersecting;
+    });
+  }, { threshold: 0 });
+
+  visObs.observe(document.getElementById('hero'));
+  visObs.observe(document.getElementById('heartsSection'));
+  visObs.observe(document.getElementById('fireworkSection'));
+  visObs.observe(document.getElementById('footerSection'));
+
+  /* ===== HERO CANVAS — Particles (NO blur filter!) ===== */
+  var heroCanvas = document.getElementById('heroCanvas');
+  var hCtx = heroCanvas.getContext('2d');
+  var hSize = sizeCanvas(heroCanvas);
+
+  /* Pre-render blurry circle sprites for performance */
+  var spriteCache = {};
+  function getSprite(radius, r, g, b) {
+    var key = radius + '|' + r + '|' + g + '|' + b;
+    if (spriteCache[key]) return spriteCache[key];
+    var s = radius * 4;
+    var c = document.createElement('canvas');
+    c.width = s; c.height = s;
+    var cx = c.getContext('2d');
+    var grad = cx.createRadialGradient(s/2, s/2, 0, s/2, s/2, s/2);
+    grad.addColorStop(0, 'rgba(' + r + ',' + g + ',' + b + ',1)');
+    grad.addColorStop(0.4, 'rgba(' + r + ',' + g + ',' + b + ',0.4)');
+    grad.addColorStop(1, 'rgba(' + r + ',' + g + ',' + b + ',0)');
+    cx.fillStyle = grad;
+    cx.fillRect(0, 0, s, s);
+    spriteCache[key] = c;
+    return c;
+  }
+
+  var pColors = [
+    [216,180,254], [139,92,246], [255,215,0],
+    [249,168,212], [230,230,250], [124,58,237]
+  ];
+
+  var PCOUNT = 80;
+  var parts = [];
+
+  function mkPart() {
+    var col = pColors[(Math.random() * pColors.length) | 0];
+    var r = rand(2, 5);
+    return {
+      x: rand(0, hSize.w), y: rand(0, hSize.h),
+      r: r,
+      sy: rand(-0.3, -0.8), sx: rand(-0.2, 0.2),
+      o: rand(0.2, 0.6), od: rand(0.002, 0.006),
+      sprite: getSprite(Math.round(r), col[0], col[1], col[2])
+    };
+  }
+  for (var i = 0; i < PCOUNT; i++) parts.push(mkPart());
+
+  function heroLoop() {
+    if (isReduced) return;
+    requestAnimationFrame(heroLoop);
+    if (!heroVisible) return;
+
+    hCtx.clearRect(0, 0, hSize.w, hSize.h);
+    for (var i = 0; i < parts.length; i++) {
+      var p = parts[i];
+      p.x += p.sx; p.y += p.sy;
+      p.o += p.od;
+      if (p.o > 0.7 || p.o < 0.1) p.od = -p.od;
+      if (p.y < -20) { p.y = hSize.h + 10; p.x = rand(0, hSize.w); }
+      if (p.x < -20) p.x = hSize.w + 20;
+      if (p.x > hSize.w + 20) p.x = -20;
+
+      hCtx.globalAlpha = p.o;
+      var s = p.r * 4;
+      hCtx.drawImage(p.sprite, p.x - s/2, p.y - s/2, s, s);
+    }
+    hCtx.globalAlpha = 1;
+  }
+  heroLoop();
+
+  /* ===== HEARTS CANVAS ===== */
+  var heartsCanvas = document.getElementById('heartsCanvas');
+  var heartCtx = heartsCanvas.getContext('2d');
+  var heartSize = sizeCanvas(heartsCanvas);
+
+  var hColors = ['#F9A8D4','#D8B4FE','#C084FC','#A78BFA','#E879F9','#7C3AED'];
+  var HCOUNT = 25;
+  var hArr = [];
+
+  function mkHeart() {
+    return {
+      x: rand(0, heartSize.w),
+      y: rand(heartSize.h, heartSize.h + 150),
+      sz: rand(8, 18),
+      sy: rand(-0.4, -1.2),
+      wb: rand(0.5, 1.5), ws: rand(0.01, 0.025),
+      a: rand(0, 6.28), o: rand(0.3, 0.6),
+      col: hColors[(Math.random() * hColors.length) | 0]
+    };
+  }
+  for (i = 0; i < HCOUNT; i++) {
+    var hh = mkHeart(); hh.y = rand(0, heartSize.h); hArr.push(hh);
+  }
+
+  function drawHrt(ctx, x, y, sz, col, o) {
+    ctx.globalAlpha = o;
+    ctx.fillStyle = col;
+    ctx.beginPath();
+    ctx.moveTo(x, y + sz * 0.25);
+    ctx.bezierCurveTo(x, y, x - sz * 0.5, y, x - sz * 0.5, y + sz * 0.25);
+    ctx.bezierCurveTo(x - sz * 0.5, y + sz * 0.5, x, y + sz * 0.75, x, y + sz);
+    ctx.bezierCurveTo(x, y + sz * 0.75, x + sz * 0.5, y + sz * 0.5, x + sz * 0.5, y + sz * 0.25);
+    ctx.bezierCurveTo(x + sz * 0.5, y, x, y, x, y + sz * 0.25);
+    ctx.fill();
+  }
+
+  function heartsLoop() {
+    if (isReduced) return;
+    requestAnimationFrame(heartsLoop);
+    if (!heartsVisible) return;
+
+    heartCtx.clearRect(0, 0, heartSize.w, heartSize.h);
+    for (var i = 0; i < hArr.length; i++) {
+      var h = hArr[i];
+      h.a += h.ws;
+      h.x += Math.sin(h.a) * h.wb * 0.2;
+      h.y += h.sy;
+      if (h.y < -30) hArr[i] = mkHeart();
+      drawHrt(heartCtx, h.x, h.y, h.sz, h.col, h.o);
+    }
+    heartCtx.globalAlpha = 1;
+  }
+  heartsLoop();
+
+  /* ===== FIREWORK CANVAS — NO shadowBlur! ===== */
+  var fwCanvas = document.getElementById('fireworkCanvas');
+  var fwCtx = fwCanvas.getContext('2d');
+  var fwSize = sizeCanvas(fwCanvas);
+
+  var fwParts = [];
+  var fwRunning = false;
+  var fwColors = ['#FFD700','#FFC107','#7C3AED','#D8B4FE','#F9A8D4','#E6E6FA','#A78BFA','#E879F9','#FFF'];
+
+  function fwBurst(cx, cy, count) {
+    for (var i = 0; i < count; i++) {
+      var angle = (6.2832 / count) * i + rand(-0.15, 0.15);
+      var speed = rand(1.5, 6);
+      fwParts.push({
+        x: cx, y: cy,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        life: 1, decay: rand(0.01, 0.025),
+        sz: rand(1.5, 3.5),
+        col: fwColors[(Math.random() * fwColors.length) | 0],
+        g: 0.025
+      });
+    }
+  }
+
+  function fwLoop() {
+    /* Используем fade вместо clearRect для хвостов */
+    fwCtx.fillStyle = 'rgba(30, 27, 75, 0.15)';
+    fwCtx.fillRect(0, 0, fwSize.w, fwSize.h);
+
+    for (var i = fwParts.length - 1; i >= 0; i--) {
+      var p = fwParts[i];
+      p.x += p.vx; p.y += p.vy;
+      p.vy += p.g; p.vx *= 0.99;
+      p.life -= p.decay;
+      if (p.life <= 0) { fwParts.splice(i, 1); continue; }
+      fwCtx.globalAlpha = p.life;
+      fwCtx.fillStyle = p.col;
+      fwCtx.beginPath();
+      fwCtx.arc(p.x, p.y, p.sz * p.life, 0, 6.2832);
+      fwCtx.fill();
+    }
+    fwCtx.globalAlpha = 1;
+
+    if (fwParts.length > 0) {
+      requestAnimationFrame(fwLoop);
+    } else {
+      fwRunning = false;
+      /* Clear residue */
+      setTimeout(function() {
+        if (fwParts.length === 0) fwCtx.clearRect(0, 0, fwSize.w, fwSize.h);
+      }, 300);
+    }
+  }
+
+  document.getElementById('fireworkBtn').addEventListener('click', function() {
+    var w = fwSize.w, h = fwSize.h;
+    var cx = w / 2, cy = h / 2;
+    fwBurst(cx, cy, 100);
+    if (!fwRunning) { fwRunning = true; fwLoop(); }
+    setTimeout(function() { fwBurst(cx + rand(-100,100), cy + rand(-80, -20), 60); }, 400);
+    setTimeout(function() { fwBurst(cx + rand(-100,100), cy + rand(-80, -20), 60); }, 750);
+    setTimeout(function() {
+      document.getElementById('fireworkMsg').classList.add('show');
+    }, 700);
+  });
+
+  /* ===== PETALS CANVAS (Footer) ===== */
+  var petCanvas = document.getElementById('petalsCanvas');
+  var petCtx = petCanvas.getContext('2d');
+  var petSize = sizeCanvas(petCanvas);
+
+  var petColors = [[216,180,254],[249,168,212],[196,132,252],[230,230,250]];
+  var PETCOUNT = 18;
+  var petArr = [];
+
+  function mkPetal() {
+    return {
+      x: rand(0, petSize.w), y: rand(-40, -5),
+      sz: rand(3, 8),
+      sy: rand(0.3, 0.8), sx: rand(-0.2, 0.2),
+      a: rand(0, 6.28), ws: rand(0.01, 0.02),
+      rot: rand(0, 6.28), rs: rand(-0.015, 0.015),
+      o: rand(0.3, 0.6),
+      col: petColors[(Math.random() * petColors.length) | 0]
+    };
+  }
+  for (i = 0; i < PETCOUNT; i++) {
+    var pp = mkPetal(); pp.y = rand(0, petSize.h); petArr.push(pp);
+  }
+
+  function petLoop() {
+    if (isReduced) return;
+    requestAnimationFrame(petLoop);
+    if (!petalsVisible) return;
+
+    petCtx.clearRect(0, 0, petSize.w, petSize.h);
+    for (var i = 0; i < petArr.length; i++) {
+      var p = petArr[i];
+      p.a += p.ws;
+      p.x += Math.sin(p.a) * 0.4 + p.sx;
+      p.y += p.sy;
+      p.rot += p.rs;
+      if (p.y > petSize.h + 15) petArr[i] = mkPetal();
+
+      petCtx.save();
+      petCtx.translate(p.x, p.y);
+      petCtx.rotate(p.rot);
+      petCtx.globalAlpha = p.o;
+      petCtx.fillStyle = 'rgba(' + p.col[0] + ',' + p.col[1] + ',' + p.col[2] + ',' + p.o + ')';
+      petCtx.beginPath();
+      petCtx.ellipse(0, 0, p.sz, p.sz * 2, 0, 0, 6.2832);
+      petCtx.fill();
+      petCtx.restore();
+    }
+  }
+  petLoop();
+
+  /* ===== Intersection Observer for scroll animations ===== */
+  var scrollObs = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.15 });
+
+  scrollObs.observe(document.getElementById('greetingCard'));
+  scrollObs.observe(document.getElementById('heartsText'));
+  scrollObs.observe(document.getElementById('fireworkBtn'));
+  scrollObs.observe(document.getElementById('footerSub'));
+
+  /* ===== Light parallax (desktop) ===== */
+  if (!isTouch && !isReduced) {
+    var ticking = false;
+    window.addEventListener('scroll', function() {
+      if (!ticking) {
+        requestAnimationFrame(function() {
+          var sy = window.pageYOffset;
+          var hc = document.querySelector('.hero-content');
+          if (hc) {
+            hc.style.transform = 'translateY(' + (sy * 0.25) + 'px)';
+            hc.style.opacity = Math.max(0, 1 - sy / 600);
+          }
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }, { passive: true });
+  }
+
+  /* ===== Resize (debounced) ===== */
+  var resizeTimer;
+  window.addEventListener('resize', function() {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function() {
+      hSize = sizeCanvas(heroCanvas);
+      heartSize = sizeCanvas(heartsCanvas);
+      fwSize = sizeCanvas(fwCanvas);
+      petSize = sizeCanvas(petCanvas);
+      /* Пересоздаём спрайты и частицы при резком изменении */
+      for (var i = 0; i < parts.length; i++) {
+        if (parts[i].x > hSize.w) parts[i].x = rand(0, hSize.w);
+        if (parts[i].y > hSize.h) parts[i].y = rand(0, hSize.h);
+      }
+    }, 300);
+  }, { passive: true });
+
+})();
+</script>
+</body>
+</html>
